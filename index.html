@@ -295,14 +295,7 @@ global.decryptXlsCFB=decryptXlsCFB;
   tr.urgent td, tr.urgent td input.msgin{color:var(--err)!important;font-weight:700}
   .fbtn{background:var(--bg);color:var(--dim);border:1px solid var(--line);border-radius:9px;padding:8px 12px;font-size:12.5px;font-weight:700;cursor:pointer;transition:.15s}
   .fbtn:hover{border-color:var(--accent);color:var(--txt)}
-  .fbtn.on{background:rgba(79,140,255,.18);border-color:var(--accent);color:var(--accent);font-weight:800}
-  .fbtn[data-pf].on::after{content:" ✓ ON";font-size:11px}
-  #orderSiteBtn.filter-active::after{content:" ✓ ON";font-size:11px}
-  #searchToggleBtn.filter-active{background:rgba(79,140,255,.22);border-color:var(--accent);color:var(--accent)}
-  .pick-upload-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px}
-  #pickFixedDrop{flex:1;min-width:220px;padding:12px}
-  #togleStatus{flex-basis:100%;font-size:12px;color:var(--dim);line-height:1.5}
-  #togleStatus[data-warning="true"]{color:var(--warn)}
+  .fbtn.on{background:var(--bg);border-color:var(--accent);color:var(--accent);font-weight:800}
   .pillbtn{background:transparent;border-radius:999px;padding:8px 16px;font-size:12.5px;font-weight:800;cursor:pointer;transition:.15s}
   .pillbtn.blue{border:2px solid var(--accent);color:var(--accent)}
   .pillbtn.blue:hover{background:rgba(79,140,255,.12)}
@@ -366,7 +359,7 @@ global.decryptXlsCFB=decryptXlsCFB;
 </div>
 <header>
   <div>
-    <h1>레디핏 주문 도구 <span class="badge">v6.9.3</span></h1>
+    <h1>레디핏 주문 도구 <span class="badge">v6.9.4</span></h1>
     <div class="sub" id="headSub">수기취합 사이트 주문 엑셀 → 한 파일로 자동 취합 → 이카운트 &quot;웹자료올리기&quot; 업로드</div>
   </div>
   <div class="seg">
@@ -423,23 +416,15 @@ global.decryptXlsCFB=decryptXlsCFB;
       <span id="syncState" style="font-size:11.5px;color:var(--dim)"></span>
       <button class="btn" id="pickDownloadBtn" style="margin-left:auto">엑셀 다운로드</button>
     </div>
-    <div class="pick-upload-row">
-      <div class="drop" id="pickFixedDrop" tabindex="0" role="button" aria-label="TOGLE 또는 이카운트 송장 파일 업로드">
-        <div class="site">송장 파일 바로 업로드</div>
-        <div class="hint" id="pickFixedHint">TOGLE 발송정보 원본 / 이카운트 배송처리 (.xls, .xlsx) · 끌어놓기 또는 클릭</div>
-      </div>
-      <button class="btn" id="togleCopyBtn" disabled style="background:var(--ok)">이카운트 붙여넣기용 복사</button>
-      <div id="togleStatus" role="status" aria-live="polite">TOGLE 원본을 업로드하면 이카운트용 5개 열을 복사할 수 있습니다.</div>
-    </div>
     <div class="toolbar" id="searchPanel" style="display:none">
       <input id="pickSearch" type="text" placeholder="🔍 수취인 · 송장 · 주문번호 · 날짜(0729) 검색" style="flex:1;min-width:200px;background:var(--bg);color:var(--txt);border:1px solid var(--line);border-radius:9px;padding:9px 12px;font-size:13px">
       <span style="display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--dim)">📅 <input type="date" id="pickFrom" class="datein"> ~ <input type="date" id="pickTo" class="datein"></span>
-      <button class="fbtn" data-pf="unsent">미송신만</button>
+      <button class="fbtn" aria-pressed="false" data-pf="unsent">미송신만</button>
       <button class="fbtn" id="orderSiteBtn" aria-expanded="false" aria-controls="pickSite">주문사이트</button>
       <select id="pickSite" class="fbtn" aria-label="주문사이트 선택" style="display:none;max-width:260px"><option value="">전체 사이트</option></select>
-      <button class="fbtn" data-pf="picked">픽업검수만</button>
-      <button class="fbtn" data-pf="memo">메모만</button>
-      <button class="fbtn" data-pf="msg">물류메세지만</button>
+      <button class="fbtn" aria-pressed="false" data-pf="picked">픽업검수만</button>
+      <button class="fbtn" aria-pressed="false" data-pf="memo">메모만</button>
+      <button class="fbtn" aria-pressed="false" data-pf="msg">물류메세지만</button>
       <button class="pillbtn blue" id="sendAllBtn">📤 선택주문 송신</button>
       <button class="pillbtn orange" id="unsendAllBtn">↩ 선택 송신해제</button>
       <button class="btn ghost sm" id="delSelBtn" style="color:var(--err);border-color:var(--err)">선택 삭제</button>
@@ -484,14 +469,16 @@ global.decryptXlsCFB=decryptXlsCFB;
 <div id="uploadModal" style="display:none;position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.55);align-items:center;justify-content:center">
   <div style="background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;width:520px;max-height:85vh;overflow:auto">
     <h2 style="margin:0 0 6px;font-size:15px">송장 파일 업로드</h2>
-    <div class="desc">TOGLE 발송정보 원본 또는 이카운트 배송처리 엑셀을 올리면 기존 목록에 <b>누적 추가</b>됩니다(같은 주문은 자동 갱신).</div>
+    <div class="desc"><b>TOGLE 발송정보 원본</b>을 그대로 올려도 됩니다(운송장번호 자동 인식 + 이카운트용 복사). 이카운트 배송처리 엑셀을 올리면 기존 목록에 <b>누적 추가</b>됩니다(같은 주문은 자동 갱신).</div>
     <div class="drop" id="pickDrop" style="margin-top:8px">
       <div class="site">송장 엑셀(.xlsx/.xls) 끌어놓기 또는 클릭</div>
       <div class="hint" id="pickDropHint">업로드하면 목록에 추가됩니다</div>
     </div>
+    <input type="file" id="pickFile" accept=".xlsx,.xls" aria-label="주문 업로드 파일" style="display:none">
     <div class="pastebox" id="pasteBox" tabindex="0">📋 또는 엑셀에서 표를 복사(Ctrl+C)한 뒤, 이 상자를 클릭하고 <b>Ctrl+V</b>로 붙여넣기</div>
+    <div id="ecPasteBox" style="display:none;margin-top:10px;padding:10px;border:1px solid var(--line);border-radius:10px"></div>
     <div class="desc" style="margin-top:10px">
-      양식: 헤더 자동 인식 — <b>운송장번호 또는 송장번호</b>(필수) · 수취인 · 주문번호 · 주문사이트 · 상품명 · 옵션 · 수량 · 물류 긴급 메세지.
+      양식: 헤더 자동 인식 — <b>송장번호</b>(필수) · 수취인 · 주문번호 · 주문사이트 · 상품명 · 옵션 · 수량 · 물류 긴급 메세지.
       헤더 없이 붙여넣으면 1열=송장번호, 2열=수취인, 3열=물류 긴급 메세지.
     </div>
     <button class="btn ghost sm" id="uploadClose" style="margin-top:12px;width:100%">닫기</button>
@@ -1299,13 +1286,13 @@ setInterval(()=>{ if(autoPullOk()) pullServer(true); },3000);
 document.addEventListener("visibilitychange",()=>{ if(!document.hidden&&autoPullOk()) pullServer(true); });
 function savePkLocalOnly(){ try{ localStorage.setItem(PK_KEY, JSON.stringify({rows: pkData? pkData.rows.map(stripRow) : []})); }catch(_){} }
 function showPickPanel(msg){
-  if(msg) { document.getElementById("pickDropHint").textContent=msg; document.getElementById("pickFixedHint").textContent=msg; }
+  if(msg) document.getElementById("pickDropHint").textContent=msg;
   const um=document.getElementById("uploadModal");
-  if(um&&um.style.display!=="none"&&msg&&msg.startsWith("✓")) setTimeout(()=>{um.style.display="none";},900);
+  if(um&&um.style.display!=="none"&&msg&&msg.startsWith("✓")&&!ecKeepOpen) setTimeout(()=>{um.style.display="none";},900);
   renderPick(); pickStat(); renderScanUI();
 }
 document.getElementById("uploadBtn").addEventListener("click",()=>{ document.getElementById("uploadModal").style.display="flex"; });
-document.getElementById("uploadClose").addEventListener("click",()=>{ document.getElementById("uploadModal").style.display="none"; });
+document.getElementById("uploadClose").addEventListener("click",()=>{ document.getElementById("uploadModal").style.display="none"; ecKeepOpen=false; });
 document.getElementById("uploadModal").addEventListener("click",e=>{ if(e.target.id==="uploadModal") e.target.style.display="none"; });
 async function loadPk(){
   const fromServer=await pullServer();
@@ -1321,10 +1308,7 @@ async function loadPk(){
 }
 
 function pickHandleFile(file){
-  clearTogleBatch("파일 읽는 중…");
   const rd=new FileReader();
-  rd.onerror=()=>clearTogleBatch("파일을 읽지 못했습니다. 다시 선택해주세요.");
-
   rd.onload=e=>{
     try{
       let data=new Uint8Array(e.target.result);
@@ -1338,7 +1322,7 @@ function pickHandleFile(file){
       const wb=XLSX.read(data,{type:"array"});
       const aoa=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:"",raw:false});
       pickLoadAOA(aoa, file.name);
-    }catch(err){ clearTogleBatch("업로드 실패 — 파일을 다시 확인해주세요."); alert("파일을 읽지 못했습니다: "+err.message); }
+    }catch(err){ alert("파일을 읽지 못했습니다: "+err.message); }
   };
   rd.readAsArrayBuffer(file);
 }
@@ -1389,81 +1373,21 @@ function classifyCols(aoa){
   return idx;
 }
 
-// TOGLE 원본 처리: 두 송장 열이 같이 존재하더라도 운송장번호를 정확히 사용한다.
-const TOGLE_ECOUNT_COLUMNS=["쇼핑몰코드","주문번호","묶음주문번호","배송방법코드","송장번호"];
-let togleBatch=null;
-function clearTogleBatch(message){
-  togleBatch=null;
-  document.getElementById("togleCopyBtn").disabled=true;
-  const status=document.getElementById("togleStatus");
-  status.textContent=message||"TOGLE 원본을 업로드하면 이카운트용 5개 열을 복사할 수 있습니다.";
-  status.dataset.warning="false";
-}
-function prepareTogle(headers,body){
-  const H=headers.map(h=>String(h??"").trim());
-  const source=H.indexOf("운송장번호");
-  if(source<0) return null;
-  // 송장 별칭만 쓰는 일반 파일은 기존 방식 유지. TOGLE의 이카운트 필드 확인.
-  if(!H.includes("쇼핑몰코드")||!H.includes("묶음주문번호")||!H.includes("배송방법코드")) return null;
-  const required=["쇼핑몰코드","주문번호","묶음주문번호","배송방법코드"];
-  if(required.some(k=>H.filter(h=>h===k).length!==1)||H.filter(h=>h==="운송장번호").length!==1||H.filter(h=>h==="송장번호").length>1) throw new Error("TOGLE 열 제목이 누락되거나 중복되어 있습니다.");
-  const target=H.indexOf("송장번호");
-  if(target<0) H.push("송장번호");
-  const dest=target<0?H.length-1:target;
-  const read=(row,k)=>String(row[H.indexOf(k)]??"").trim();
-  const mapped=[], copy=[], keys=new Set(), pickKeys=new Set(), missing={}; let blank=0;
-  body.forEach((row,i)=>{
-    if(!row.some(c=>String(c??"").trim())) return;
-    const r=row.slice(), transport=String(row[source]??"").trim(), current=target<0?"":String(row[target]??"").trim();
-    if(!/^\d{9,}$/.test(transport)|| (current&&current!==transport)) throw new Error("TOGLE 데이터 "+(i+1)+"행: 운송장번호가 비었거나 두 송장번호가 일치하지 않습니다.");
-    r[dest]=transport;
-    const out=TOGLE_ECOUNT_COLUMNS.map(k=>read(r,k));
-    if(!out[0]||!out[1]||!out[2]||out.some(v=>/[\t\r\n]/.test(v))) throw new Error("TOGLE 데이터 "+(i+1)+"행: 필수 주문 식별값 또는 줄바꿈을 확인해주세요.");
-    const key=JSON.stringify(out.slice(0,3)), pickKey=rkOf({주문:out[1],묶음:out[2],송장:transport});
-    if(keys.has(key)||pickKeys.has(pickKey)) throw new Error("TOGLE 데이터 "+(i+1)+"행: 같은 주문 식별값이 중복되었습니다. 원본을 확인해주세요.");
-    keys.add(key); pickKeys.add(pickKey);
-    if(!out[3]){blank++;missing[out[0]]=(missing[out[0]]||0)+1;}
-    mapped.push(r); copy.push(out);
-  });
-  return {headers:H,body:mapped,copy,blank,missing};
-}
-function setTogleBatch(batch,label){
-  togleBatch=batch;
-  document.getElementById("togleCopyBtn").disabled=!batch.copy.length;
-  const status=document.getElementById("togleStatus");
-  status.textContent=label+" · TOGLE "+batch.copy.length+"행 송장 인식 완료 · "+(batch.blank?"배송방법코드 빈칸 "+batch.blank+"행 (코드 추정 없이 원본 유지)":"이카운트용 복사 가능");
-  status.dataset.warning=String(batch.blank>0);
-}
-async function copyTogle(){
-  const batch=togleBatch;
-  if(!batch||!batch.copy.length) return;
-  if(batch.blank&&!confirm("배송방법코드가 빈 행이 "+batch.blank+"건 있습니다. 원본 빈칸을 유지한 채 전체 "+batch.copy.length+"건을 복사할까요? 이카운트에서 빈 코드 허용 여부를 확인해주세요.")) return;
-  const value=batch.copy.map(r=>r.join("\t")).join("\n");
-  try{await navigator.clipboard.writeText(value);}
-  catch(_){
-    const ta=document.createElement("textarea");ta.value=value;document.body.appendChild(ta);ta.select();
-    let ok=false;try{ok=document.execCommand("copy");}finally{ta.remove();}
-    if(!ok){alert("복사하지 못했습니다. 브라우저 클립보드 권한을 확인해주세요.");return;}
-  }
-  alert(batch.copy.length+"건 복사 완료 (헤더 제외, 5열). 이카운트 배송처리 화면에 Ctrl+V 하세요.");
-}
-document.getElementById("togleCopyBtn").addEventListener("click",copyTogle);
-
 // 표 데이터(AOA) → 픽업검수 목록 (파일 업로드·붙여넣기 공용)
 function pickLoadAOA(aoa, label){
-  clearTogleBatch();
   aoa=(aoa||[]).filter(r=>r&&r.some(c=>String(c).trim()!==""));
   if(!aoa.length){alert("데이터가 비어 있습니다.");return;}
   let hr=0,bs=-1;
   for(let r=0;r<Math.min(aoa.length,15);r++){const H=(aoa[r]||[]).map(norm);let s=0;for(const k in PSYN){for(const c of PSYN[k]){if(H.includes(norm(c))){s++;break;}}}if(s>bs){bs=s;hr=r;}}
   let headers=(aoa[hr]||[]).map(h=>String(h).trim());
-  let togle;
-  try{togle=prepareTogle(headers,aoa.slice(hr+1));}catch(err){clearTogleBatch("TOGLE 업로드 중단 — "+err.message);alert(err.message);return;}
-  if(togle) headers=togle.headers;
   let idx={}; for(const k in PSYN) idx[k]=pguess(headers,k);
+  // TOGLE 발송정보 원본: 맨 앞 '운송장번호'에 송장이 있고 '송장번호' 칸은 비어 있음 → 운송장번호를 송장번호로 사용
+  const iUn=headers.findIndex(h=>norm(h)===norm("운송장번호")), iSo=headers.findIndex(h=>norm(h)===norm("송장번호"));
+  const isTogle = iUn>=0 && iSo>=0 && iUn!==iSo;
+  if(isTogle) idx["송장번호"]=iUn; else { ecPaste=null; ecKeepOpen=false; renderEcPaste(); }
   let body;
   if(idx["송장번호"]>=0){
-    body=togle?togle.body:aoa.slice(hr+1);
+    body=aoa.slice(hr+1);
   }else{
     // 헤더 없음
     const ncol=Math.max(...aoa.map(r=>r.length));
@@ -1485,6 +1409,7 @@ function pickLoadAOA(aoa, label){
     }
   }
   const raw=body.filter(r=>r.some(c=>String(c).trim()!==""));
+  if(isTogle) buildEcountPaste(headers, raw, iUn, label);
   const g=(r,k)=> idx[k]>=0?String(r[idx[k]]??"").trim():"";
   const rows=raw.map(r=>{
     // 업로드 원본 전체 열 보관 (세부에서 확인)
@@ -1518,7 +1443,6 @@ function pickLoadAOA(aoa, label){
   // 중복 검사: 전부 기존과 완전히 동일(송장까지 같음)하면 차단
   const dupN=rows.filter(nr=>{ const ex=exmap.get(rkey(nr)); return ex && onlyDigits(ex.송장||"")===onlyDigits(nr.송장||""); }).length;
   if(rows.length>0 && dupN===rows.length){
-    if(togle) setTogleBatch(togle,label);
     alert(`⚠ 이미 업로드된 데이터입니다.\n${rows.length}건 전부 기존 목록에 있는 주문이라 추가하지 않았습니다.`);
     return;
   }
@@ -1531,15 +1455,74 @@ function pickLoadAOA(aoa, label){
       if(invChanged){ ex.송장=nr.송장; setPick(ex,false); } // 송장 교체시 새 송장으로 다시 스캔해야 완료
       ["주문일자","수취인","오픈마켓","상품","옵션","수량","묶음"].forEach(f=>{ if(nr[f]) ex[f]=nr[f]; });
       if(nr.msg&&!ex.msg) ex.msg=nr.msg;
-      if(nr.extra&&Object.keys(nr.extra).length) ex.extra=Object.assign({},ex.extra||{},nr.extra);
+      if(nr.extra&&Object.keys(nr.extra).length) ex.extra=nr.extra;
       touch(ex); if(invChanged) invN++; else updN++; return;
     }
     touch(nr); delete delTombs[rkOf(nr)];
     pkData.rows.push(nr); exmap.set(rkey(nr),nr); addedN++;
   });
   savePk();
-  if(togle) setTogleBatch(togle,label);
   showPickPanel(`✓ ${label} — 신규 ${addedN}건${updN?`, 갱신 ${updN}건`:""}${invN?`, 송장번호 교체 ${invN}건`:""} (누적 ${pkData.rows.length}건)`);
+}
+// ===== TOGLE 원본 → 이카운트 배송처리용 (쇼핑몰코드·주문번호·묶음주문번호·배송방법코드·송장번호) =====
+let ecPaste=null, ecKeepOpen=false;
+const EC_PASTE_COLS=["쇼핑몰코드","주문번호","묶음주문번호","배송방법코드","송장번호"];
+function buildEcountPaste(headers, raw, iInv, label){
+  const H=headers.map(norm); const ix=n=>H.indexOf(norm(n));
+  const cM=ix("쇼핑몰코드"), cO=ix("주문번호"), cB=ix("묶음주문번호"), cD=ix("배송방법코드"), cMk=ix("오픈마켓명"), cR=ix("수취인");
+  const ok=[], noCode=[], noInv=[], dups=[]; const seen=new Set();
+  raw.forEach(r=>{
+    const v=c=>c>=0?String(r[c]??"").trim():"";
+    const inv=onlyDigits(v(iInv));
+    const who=`${v(cMk)} · ${v(cR)} · ${v(cO)}`;
+    if(!/^\d{9,}$/.test(inv)){ noInv.push(who); return; }
+    if(!v(cD)){ noCode.push(who); return; }
+    const k=[v(cM),v(cO),v(cB)].join("|");
+    if(seen.has(k)){ dups.push(who); return; } seen.add(k);
+    ok.push([v(cM),v(cO),v(cB),v(cD),inv]);
+  });
+  ecPaste={label,rows:ok,noCode,noInv,dups};
+  ecKeepOpen=true;
+  renderEcPaste();
+}
+function renderEcPaste(){
+  const box=document.getElementById("ecPasteBox"); if(!box) return;
+  if(!ecPaste){ box.style.display="none"; return; }
+  const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+  const list=(t,a,color)=> a.length? `<div style="margin-top:6px;color:${color}"><b>${t} ${a.length}건</b> (이카운트용에서 뺐어요)<div style="font-size:11px;opacity:.85;max-height:90px;overflow:auto">${a.map(esc).join("<br>")}</div></div>`:"";
+  box.style.display="block";
+  box.innerHTML=`<div style="font-weight:700">🧾 TOGLE 원본 인식 — 이카운트 배송처리용 <span id="ecPasteN">${ecPaste.rows.length}</span>건</div>
+    <div class="desc" style="margin:4px 0 8px">열 순서: ${EC_PASTE_COLS.join(" · ")} (제목줄 없이 복사)</div>
+    <div style="display:flex;gap:6px">
+      <button class="btn sm" id="ecCopyBtn" style="flex:1">📋 이카운트 붙여넣기용 복사</button>
+      <button class="btn ghost sm" id="ecDlBtn" style="flex:1">⬇ 배송처리 엑셀(.xls) 받기</button>
+    </div>
+    <div id="ecPasteMsg" class="desc" style="margin-top:6px"></div>
+    ${list("배송방법코드 빈칸",ecPaste.noCode,"var(--warn)")}
+    ${list("송장번호 없음",ecPaste.noInv,"var(--warn)")}
+    ${list("중복 주문",ecPaste.dups,"var(--warn)")}`;
+  document.getElementById("ecCopyBtn").onclick=copyEcPaste;
+  document.getElementById("ecDlBtn").onclick=downloadEcPaste;
+}
+async function copyEcPaste(){
+  if(!ecPaste||!ecPaste.rows.length){ alert("복사할 행이 없습니다."); return; }
+  const tsv=ecPaste.rows.map(r=>r.join("\t")).join("\r\n");
+  let ok=false;
+  try{ await navigator.clipboard.writeText(tsv); ok=true; }catch(_){
+    const ta=document.createElement("textarea"); ta.value=tsv; ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.select();
+    try{ ok=document.execCommand("copy"); }catch(__){} ta.remove();
+  }
+  document.getElementById("ecPasteMsg").textContent= ok? `✓ ${ecPaste.rows.length}건 복사됨 — 이카운트에서 Ctrl+V` : "복사 실패 — 엑셀 받기를 사용하세요";
+}
+function downloadEcPaste(){
+  if(!ecPaste||!ecPaste.rows.length){ alert("받을 행이 없습니다."); return; }
+  const aoa=[EC_PASTE_COLS, ...ecPaste.rows];
+  const ws=XLSX.utils.aoa_to_sheet(aoa);
+  // 쇼핑몰코드 00002 같은 앞자리 0이 사라지지 않게 모두 문자로
+  Object.keys(ws).forEach(k=>{ if(k[0]!=="!"&&ws[k]){ ws[k].t="s"; ws[k].v=String(ws[k].v); ws[k].z="@"; } });
+  const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,ws,"배송처리");
+  XLSX.writeFile(wb, `${todayStr().replace(/-/g,"")}_배송처리_송장.xls`, {bookType:"biff8"});
+  document.getElementById("ecPasteMsg").textContent=`✓ 엑셀 저장 (${ecPaste.rows.length}건)`;
 }
 // 엑셀 복사(Ctrl+C) → 붙여넣기(Ctrl+V)
 function handlePasteText(text){
@@ -1563,13 +1546,13 @@ document.addEventListener("paste",e=>{
   handlePasteText(e.clipboardData.getData("text"));
 });
 (function(){
-  [document.getElementById("pickDrop"),document.getElementById("pickFixedDrop")].forEach(d=>{
-  d.addEventListener("click",()=>{const i=document.createElement("input");i.type="file";i.accept=".xlsx,.xls";i.onchange=e=>{if(e.target.files[0])pickHandleFile(e.target.files[0]);};i.click();});
-  d.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();d.click();}});
+  const d=document.getElementById("pickDrop");
+  const fi=document.getElementById("pickFile");
+  fi.addEventListener("change",e=>{const f=e.target.files[0]; if(f) pickHandleFile(f); fi.value="";});
+  d.addEventListener("click",()=>fi.click());
   d.addEventListener("dragover",e=>{e.preventDefault();d.classList.add("drag");});
   d.addEventListener("dragleave",()=>d.classList.remove("drag"));
   d.addEventListener("drop",e=>{e.preventDefault();d.classList.remove("drag");if(e.dataTransfer.files[0])pickHandleFile(e.dataTransfer.files[0]);});
-  });
 })();
 
 function pickStat(){
@@ -1595,19 +1578,7 @@ function refreshOrderSites(){
     select.value=names.includes(selected)?selected:"";
   }
 }
-function updatePickFilterIndicator(){
-  const site=document.getElementById("pickSite").value;
-  const q=String(document.getElementById("pickSearch").value||"").trim();
-  const range=document.getElementById("pickFrom").value||document.getElementById("pickTo").value;
-  const count=pkFilters.size+Number(!!site)+Number(!!q)+Number(!!range);
-  const b=document.getElementById("searchToggleBtn");
-  b.classList.toggle("filter-active",count>0);
-  b.textContent=count?"🔍 검색 · 필터 ON ("+count+")":"🔍 검색";
-  document.getElementById("orderSiteBtn").classList.toggle("filter-active",!!site);
-  document.querySelectorAll(".fbtn[data-pf]").forEach(el=>{el.classList.toggle("on",pkFilters.has(el.dataset.pf));el.setAttribute("aria-pressed",String(pkFilters.has(el.dataset.pf)));});
-}
 function renderPick(){
-  updatePickFilterIndicator();
   // 스캔 중에는 숨겨진 전체 주문 표를 만들지 않는다. 탭 복귀 시 갱신한다.
   if(document.getElementById("tabPick").style.display==="none") return;
   refreshOrderSites();
@@ -1708,7 +1679,7 @@ document.getElementById("searchToggleBtn").addEventListener("click",()=>{
     document.getElementById("pickFrom").value=""; document.getElementById("pickTo").value="";
     document.getElementById("pickSite").value=""; document.getElementById("pickSite").style.display="none";
     document.getElementById("orderSiteBtn").classList.remove("on"); document.getElementById("orderSiteBtn").setAttribute("aria-expanded","false");
-    pkFilters.clear(); document.querySelectorAll(".fbtn[data-pf]").forEach(x=>x.classList.remove("on"));
+    pkFilters.clear(); document.querySelectorAll(".fbtn[data-pf]").forEach(x=>{x.classList.remove("on");x.setAttribute("aria-pressed","false");});
     renderPick();
   }
 });
@@ -1720,7 +1691,7 @@ document.getElementById("sendAllBtn").addEventListener("click",()=>{
   s.forEach(i=>{const r=pkData.rows[i];if(r){setSent(r,true);selKeys.delete(rkOf(r));}});
   // 송신 즉시 미송신 목록에서 제거한다. 서버 응답을 기다리지 않는다.
   pkFilters.add("unsent");
-  document.querySelectorAll('.fbtn[data-pf="unsent"]').forEach(b=>b.classList.add("on"));
+  document.querySelectorAll('.fbtn[data-pf="unsent"]').forEach(b=>{b.classList.add("on");b.setAttribute("aria-pressed","true");});
   document.getElementById("searchPanel").style.display="";
   document.getElementById("searchToggleBtn").classList.add("on");
   const area=document.getElementById("pickArea");
@@ -1729,7 +1700,6 @@ document.getElementById("sendAllBtn").addEventListener("click",()=>{
   const count=area.querySelector('.rowcount');
   if(count) count.textContent=count.textContent.replace(/^\d+건 표시/,area.querySelectorAll("tr[data-ri]").length+"건 표시").replace(/검색결과 \d+건/,"검색결과 "+pkView.length+"건")+" · 미송신만";
   const all=area.querySelector('#selAllChk');if(all)all.checked=false;
-  updatePickFilterIndicator();
   pickStat();
   savePk();
 });
@@ -1738,6 +1708,7 @@ document.querySelectorAll(".fbtn[data-pf]").forEach(b=>b.addEventListener("click
   const f=b.dataset.pf;
   if(pkFilters.has(f)) pkFilters.delete(f); else pkFilters.add(f);
   b.classList.toggle("on",pkFilters.has(f));
+  b.setAttribute("aria-pressed",pkFilters.has(f)?"true":"false");
   renderPick();
 }));
 
